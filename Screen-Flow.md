@@ -57,6 +57,8 @@
 - show chat details
 - add message
 
+## Instructors
+
 ### Instructor Home Screen
 - Usage Dashboard
 - Graphs to show usage history
