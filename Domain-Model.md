@@ -107,23 +107,35 @@ This entity represents a grade assigned to a student for an assignment or quiz. 
 
 ## Value Objects
 
-- CourseContent:
-Videos: list of video URLs
-Documents: list of document URLs
-Images: list of image URLs
+### CourseContent
 
-- CourseStatus:
-Open: boolean value
-Closed: boolean value
-InProgress: boolean value
+| Name | Description |
+| -- | -- |
+|Videos| list of video URLs|
+|Documents| list of document URLs|
+|Images| list of image URLs|
 
-- ContentVisibility:
-Public: boolean value
-Protected: boolean value
+### CourseStatus
 
-- NotificationType:
-Email: string value
-ChatMessage: string value
+| Name | Description |
+| -- | -- |
+|Open| boolean value|
+|Closed| boolean value|
+|InProgress|boolean value|
+
+### ContentVisibility
+
+| Name | Description |
+| -- | -- |
+|Public| boolean value|
+|Protected| boolean value|
+
+### NotificationType
+
+| Name | Description |
+| -- | -- |
+|Email| string value|
+|ChatMessage| string value|
 
 ## Aggregates
 
