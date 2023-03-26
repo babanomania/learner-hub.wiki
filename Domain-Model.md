@@ -201,7 +201,7 @@ NotificationAggregate
   - save(user: User): Promise<void> - save a User entity to the database
   - delete(user: User): Promise<void> - delete a User entity from the database
 
-* CourseRepository
+### CourseRepository
 - The CourseRepository is responsible for managing the persistence of Course entities.
 - It provides the necessary methods for querying and storing Course entities, such as:
   - findById(courseId: string): Promise<Course | null> - find a Course entity by its ID
