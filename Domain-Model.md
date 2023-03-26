@@ -47,7 +47,7 @@ This entity represents a course offered by the system. It has the following attr
 | Students|  A collection of Student entities representing the students enrolled in the course| 
 | Content|  A collection of CourseContent value objects representing the content of the course| 
 
-### LearningResource
+### Learning Resource
 
 This entity represents a learning resource such as a video, document, or image. It has the following attributes:
 
