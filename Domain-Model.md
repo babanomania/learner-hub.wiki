@@ -1,4 +1,4 @@
-# Entities
+## Entities
 
 * User
 * Student
@@ -10,14 +10,14 @@
 * Comment
 * Grade
 
-# Value Objects
+## Value Objects
 
 * CourseContent
 * CourseStatus
 * ContentVisibility
 * NotificationType
 
-# Aggregates
+## Aggregates
 
 * **UserAggregate**
 Manages the creation, updating, and deletion of users
@@ -29,12 +29,12 @@ Contains Course, LearningResource, Quiz, Assignment, Comment, and Grade entities
 Manages the creation and delivery of notifications
 Contains NotificationType value object
 
-# Repositories
+## Repositories
 
 * UserRepository
 * CourseRepository
 
-# Services
+## Services
 
 * **UserManagementService**
 Manages user-related functionality such as creating, updating, and deleting users
