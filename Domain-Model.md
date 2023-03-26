@@ -218,8 +218,8 @@ NotificationAggregate
 
 | Name | Description |
 | -- | -- |
-| findById(userId: string): Promise<User | null> | find a User entity by its ID |
-| findByEmail(email: string): Promise<User | null> | find a User entity by its email address |
+| findById(userId: string): Promise<User \| null> | find a User entity by its ID |
+| findByEmail(email: string): Promise<User \| null> | find a User entity by its email address |
 | save(user: User): Promise<void> | save a User entity to the database |
 | delete(user: User): Promise<void> | delete a User entity from the database |
 
@@ -229,8 +229,8 @@ NotificationAggregate
 
 | Name | Description |
 | -- | -- |
-|findById(courseId: string): Promise<Course | null> | find a Course entity by its ID|
-|findAll(): Promise<Course[]> - retrieve all Course entities|
+|findById(courseId: string): Promise<Course \| null> | find a Course entity by its ID|
+|findAll(): Promise<Course[]> | retrieve all Course entities|
 |findByTeacherId(teacherId: string): Promise<Course[]> | find all Course entities taught by a specific Teacher|
 |findByStudentId(studentId: string): Promise<Course[]> | find all Course entities subscribed to by a specific Student|
 |save(course: Course): Promise<void> | save a Course entity to the database|
