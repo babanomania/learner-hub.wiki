@@ -207,9 +207,57 @@ It has the following attributes:
 
 ## Services
 
-* StudentService
-* TeacherService
-* CourseService
-* EnrolmentService
-* LearningService
-* InstructorHelpService
+### StudentService
+- findStudent(Student.id):Student
+- listStudents:[Student]
+- addStudent(Student):Boolean
+- updateStudent(Student):Student
+
+### InstructorService
+- findInstructor(Instructor.id):Instructor
+- listInstructors:[Instructor]
+- addInstructor(Instructor):Boolean
+- updateInstructor(Instructor):Instructor
+
+### CourseService
+- addCourse(Course):Course
+- updateCourse(Course):Course
+- deleteCourse(Course):Course
+- listCoursesByInstructor(Instructor.id,filter):[Course]
+- listLevels(Course.id):[CourseLevel]
+- addLevel(Course.id,CourseLevel):Course
+- updateLevel(Course.id,CourseLevel):CourseLevel
+- removeLevel(Course.id,CourseLevel):Course
+- listLearningResources(CourseLevel.id): [LearningResource]
+- addLearningResource(CourseLevel.id,LearningResource): [LearningResource]
+- updateLearningResource(CourseLevel.id,LearningResource): LearningResource
+- removeLearningResource(CourseLevel.id,LearningResource.id): [LearningResource]
+- addQuiz(CourseLevel.id,Quiz): [Quiz]
+- updateQuiz(CourseLevel.id,Quiz): Quiz
+- removeQuiz(CourseLevel.id,Quiz.id): [Quiz]
+- addQuizQuestion(CourseLevel.id,Question): Quiz
+- updateQuizQuestion(CourseLevel.id,Question.id): Question
+- removeQuizQuestion(CourseLevel.id,Question.id): Quiz
+- addAssessment(CourseLevel.id,Assessment): [Quiz]
+- updateAssessment(CourseLevel.id,Assessment): Assessment
+- removeAssessment(CourseLevel.id,Assessment): [Quiz]
+
+### EnrolmentService
+- listEnrolments(Student.id,filter):[Enrolment]
+- enrolCourse(Course.id,Student.id):Enrolment
+- unrollCourse(Course.id,Student.id):Enrolment
+
+### LearningService
+- courseProgress(Course.id,Student.id):CourseProgress
+- answerQuizQuestion(CourseLevel.id,Question.id,answer,Student.id):CourseProgress
+- uploadAssignment(CourseLevel.id,Student.id,uploadPath):CourseProgress
+- updateAssignmentScore(CourseLevel.id,Student.id,score):CourseProgress
+- listComments(CourseLevel.id):[Comment]
+- addStudentComment(Comment,CourseLevel.id,Student.id):[Comment]
+- addInstructorComment(Comment,CourseLevel.id,Instructor.id):[Comment]
+- deleteComment(Comment.id,CourseLevel.id):[Comment]
+
+### InstructorHelpService
+ - chatHistory(filter):[InstructorChat]
+ - chatMessages(InstructorChat.id,filter):[InstructorMessage]
+ - sendMessage(InstructorChat.id,InstructorMessage):Boolean
