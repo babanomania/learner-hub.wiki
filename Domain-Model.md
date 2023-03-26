@@ -214,20 +214,27 @@ NotificationAggregate
 ### UserRepository
 - The UserRepository is responsible for managing the persistence of User entities.
 - It provides the necessary methods for querying and storing User entities, such as:
-  - findById(userId: string): Promise<User | null> - find a User entity by its ID
-  - findByEmail(email: string): Promise<User | null> - find a User entity by its email address
-  - save(user: User): Promise<void> - save a User entity to the database
-  - delete(user: User): Promise<void> - delete a User entity from the database
+
+
+| Name | Description |
+| -- | -- |
+| findById(userId: string): Promise<User | null> | find a User entity by its ID |
+| findByEmail(email: string): Promise<User | null> | find a User entity by its email address |
+| save(user: User): Promise<void> | save a User entity to the database |
+| delete(user: User): Promise<void> | delete a User entity from the database |
 
 ### CourseRepository
 - The CourseRepository is responsible for managing the persistence of Course entities.
-- It provides the necessary methods for querying and storing Course entities, such as:
-  - findById(courseId: string): Promise<Course | null> - find a Course entity by its ID
-  - findAll(): Promise<Course[]> - retrieve all Course entities
-  - findByTeacherId(teacherId: string): Promise<Course[]> - find all Course entities taught by a specific Teacher
-  - findByStudentId(studentId: string): Promise<Course[]> - find all Course entities subscribed to by a specific Student
-  - save(course: Course): Promise<void> - save a Course entity to the database
-  - delete(course: Course): Promise<void> - delete a Course entity from the database
+- It provides the necessary methods for querying and storing Course entities, such as
+
+| Name | Description |
+| -- | -- |
+|findById(courseId: string): Promise<Course | null> | find a Course entity by its ID|
+|findAll(): Promise<Course[]> - retrieve all Course entities|
+|findByTeacherId(teacherId: string): Promise<Course[]> | find all Course entities taught by a specific Teacher|
+|findByStudentId(studentId: string): Promise<Course[]> | find all Course entities subscribed to by a specific Student|
+|save(course: Course): Promise<void> | save a Course entity to the database|
+|delete(course: Course): Promise<void> | delete a Course entity from the database|
 
 ## Services
 
