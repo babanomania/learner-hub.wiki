@@ -1,7 +1,9 @@
-## General
+## CLI
 
-#### create-admin cli
+#### create-admin
 - create admin
+
+## General
 
 ### Login Screen
 - Student Login
@@ -77,5 +79,5 @@
 ### Your Courses
 > todo
 
-## Add New Course
+### Add New Course
 > todo
