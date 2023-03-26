@@ -46,6 +46,7 @@ It has the following attributes:
 | Id | A unique identifier for the course | 
 | Name | The name of the course | 
 | Description | A description of the course | 
+| Topics | A collection of strings each representing a topic |
 | Status | The status of the course, which can be either Public or Protected | 
 | Instructor | A reference to the instructor entity who created and manages the course | 
 | Students | A collection of Student entities representing the students enrolled in the course | 
@@ -90,6 +91,30 @@ It has the following attributes:
 | AssignmentUploadPath | A url representing the path where the assignment has been uploaded by the student |
 | AssignmentScore | A number representing the score a student has got for a course level assignment |
 | Cleared | A boolean flag to mark if a student has cleared the course level | 
+
+### CourseAnalytics
+
+This value object representing analytics for a course. 
+It has the following attributes:
+
+| Name | Description |
+| -- | -- |
+| Id | A unique identifier for the course analytics |
+| Year | A number representing year |
+| WeekNo | A number representing week number in the year 1-52 |
+| Instructor | A reference to the Instructor entity |
+| Course | A reference to the Course entity |
+| Enrolments | A number representing the count of enrolments |
+
+### TendingTopics
+
+This value object representing trending topics. 
+It has the following attributes:
+
+| Name | Description |
+| -- | -- |
+| Id | A unique identifier for the tending topics |
+| Topic | A string representing a topic |
 
 ## Value Objects
 
@@ -261,3 +286,12 @@ It has the following attributes:
  - chatHistory(filter):[InstructorChat]
  - chatMessages(InstructorChat.id,filter):[InstructorMessage]
  - sendMessage(InstructorChat.id,InstructorMessage):Boolean
+
+### AnalyticsService
+ - recommendedCourses(Student.id):[Course]
+ - trendingTopics(Student.id):[String]
+ - topInstructors(Student.id):[Instructor]
+ - usageReportForInstructor(Instructor.id):[-]
+ - usageReportForCourse(Course.id):[-]
+ - usageReportForStudent(Student.id):[-]
+
