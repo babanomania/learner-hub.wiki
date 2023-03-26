@@ -8,7 +8,6 @@
 * Course
 > - id
 > - Course Name
-> - plan
 > - created_by
 
 * Course Plan
