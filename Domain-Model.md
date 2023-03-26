@@ -10,9 +10,7 @@ This entity represents a user of the system. It has the following attributes:
 |Username| The username for the user's account|
 |Password| The password for the user's account|
 |Email| The email address associated with the user's account|
-|Role| The role of the user, which can be either Student or Teacher|
-|Permissions|The permissions assigned to the user based on their role|
-|Active:|A flag indicating whether the user's account is currently active or not|
+|Active|A flag indicating whether the user's account is currently active or not|
 
 
 * Student
@@ -21,34 +19,42 @@ This entity represents a student who is enrolled in one or more courses. It has 
 
 | Name | Description |
 | -- | -- |
-Id: A unique identifier for the student
-User: A reference to the User entity representing the student's account
-Courses: A collection of Course entities representing the courses the student is enrolled in
+| Id | A unique identifier for the student |
+| User | A reference to the User entity representing the student's account |
+| Courses | A collection of Course entities representing the courses the student is enrolled in |
 
 * Teacher
 
 This entity represents a teacher who creates and manages courses. It has the following attributes:
-Id: A unique identifier for the teacher
-User: A reference to the User entity representing the teacher's account
-Courses: A collection of Course entities representing the courses the teacher has created and manages
+
+| Name | Description |
+| -- | -- |
+| Id | A unique identifier for the teacher |
+| User | A reference to the User entity representing the teacher's account |
+| Courses | A collection of Course entities representing the courses the teacher has created and manages |
 
 * Course
 
 This entity represents a course offered by the system. It has the following attributes:
 
-Id: A unique identifier for the course
-Name: The name of the course
-Description: A description of the course
-Status: The status of the course, which can be either Public or Protected
-Teacher: A reference to the Teacher entity who created and manages the course
-Students: A collection of Student entities representing the students enrolled in the course
-Content: A collection of CourseContent value objects representing the content of the course
+| Name | Description |
+| -- | -- |
+| Id|  A unique identifier for the course| 
+| Name|  The name of the course| 
+| Description|  A description of the course| 
+| Status|  The status of the course, which can be either Public or Protected| 
+| Teacher|  A reference to the Teacher entity who created and manages the course| 
+| Students|  A collection of Student entities representing the students enrolled in the course| 
+| Content|  A collection of CourseContent value objects representing the content of the course| 
 
 * LearningResource
 
 This entity represents a learning resource such as a video, document, or image. It has the following attributes:
-Id: A unique identifier for the learning resource
-Name: The name of the learning resource
+
+| Name | Description |
+| -- | -- |
+|Id: A unique identifier for the learning resource
+|Name: The name of the learning resource
 Type: The type of the learning resource (video, document, image)
 Course: A reference to the Course entity the learning resource is associated with
 Visibility: The visibility of the learning resource, which can be either Public or Private
@@ -56,6 +62,9 @@ Visibility: The visibility of the learning resource, which can be either Public 
 
 * Quiz
 This entity represents a quiz associated with a course. It has the following attributes:
+
+| Name | Description |
+| -- | -- |
 Id: A unique identifier for the quiz
 Name: The name of the quiz
 Course: A reference to the Course entity the quiz is associated with
@@ -64,6 +73,9 @@ Questions: A collection of Question value objects representing the questions in 
 * Assignment
 
 This entity represents an assignment associated with a course. It has the following attributes:
+
+| Name | Description |
+| -- | -- |
 Id: A unique identifier for the assignment
 Name: The name of the assignment
 Course: A reference to the Course entity the assignment is associated with
@@ -73,19 +85,25 @@ Deadline: The deadline for submitting the assignment
 * Comment
 
 This entity represents a comment posted by a user on a piece of content in a course. It has the following attributes:
-Id: A unique identifier for the comment
-Content: The content of the comment
-User: A reference to the User entity representing the user who posted the comment
-Course: A reference to the Course entity representing the course the comment is associated with
+
+| Name | Description |
+| -- | -- |
+|Id| A unique identifier for the comment|
+|Content| The content of the comment|
+|User| A reference to the User entity representing the user who posted the comment|
+|Course| A reference to the Course entity representing the course the comment is associated with|
 
 * Grade
 
 This entity represents a grade assigned to a student for an assignment or quiz. It has the following attributes:
-Id: A unique identifier for the grade
-Score: The score assigned to the student
-Assignment: A reference to the Assignment entity the grade is associated with
-Quiz: A reference to the Quiz entity the grade is associated with
-Student: A reference to the Student entity representing the student who
+
+| Name | Description |
+| -- | -- |
+|Id| A unique identifier for the grade|
+|Score| The score assigned to the student|
+|Assignment| A reference to the Assignment entity the grade is associated with|
+|Quiz| A reference to the Quiz entity the grade is associated with|
+|Student| A reference to the Student entity representing the student who|
 
 ## Value Objects
 
