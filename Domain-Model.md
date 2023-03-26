@@ -53,7 +53,7 @@ It has the following attributes:
 | Assignment | An Assignment entity representing the final assignment in the course |
 | Students | A collection of Student entities representing the students enrolled in the course |
 
-### Learning Resource
+### LearningResource
 
 This entity represents a learning resource such as a video, document, or image. 
 It has the following attributes:
@@ -131,7 +131,7 @@ It has the following attributes:
 
 ## Value Objects
 
-### Course Level
+### CourseLevel
 
 This value object represents a level in a course o]. 
 It has the following attributes:
@@ -144,7 +144,7 @@ It has the following attributes:
 | LearningResources | A collection of LearningResources entities representing the Learning Resources of the course level | 
 | Quiz | A reference to the Quiz entity the grade is associated with |
 
-### Course Progress
+### CourseProgress
 
 This value object representing progress for a student in a course o]. 
 It has the following attributes:
