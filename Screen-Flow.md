@@ -3,6 +3,17 @@
 #### create-admin
 - create admin
 
+## Batch
+
+### update-trending-topics
+- update-trending-topics
+
+### update-course-analytics
+- update-course-analytics
+
+### update-course-recomendation-model
+- update-course-recomendation-model
+
 ## General
 
 ### Login Screen
