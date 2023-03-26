@@ -50,48 +50,8 @@ It has the following attributes:
 | Instructor | A reference to the instructor entity who created and manages the course | 
 | Students | A collection of Student entities representing the students enrolled in the course | 
 | Levels | A collection of CourseLevel value-objects representing all the levels of the course | 
-| Assignment | An Assignment entity representing the final assignment in the course |
+| Assignment | An Assignment value object representing the final assignment in the course |
 | Students | A collection of Student entities representing the students enrolled in the course |
-
-### LearningResource
-
-This entity represents a learning resource such as a video, document, or image. 
-It has the following attributes:
-
-| Name | Description |
-| -- | -- |
-| Id | A unique identifier for the learning resource |
-| Name | The name of the learning resource |
-| Type | The type of the learning resource (video, document, image) |
-| UploadPath | A url representing the path where the learning resource has been uploaded by the instructor |
-| Course | A reference to the Course entity the learning resource is associated with |
-| Visibility | The visibility of the learning resource, which can be either Public or Private |
-
-### Quiz
-This entity represents a quiz associated with a course. 
-It has the following attributes:
-
-| Name | Description |
-| -- | -- |
-| Id | A unique identifier for the quiz |
-| Name | The name of the quiz |
-| Course | A reference to the Course entity the quiz is associated with |
-| Question | The text of the question |
-| Options | A collection of strings representing the possible options for the question |
-| CorrectOption | The index of the correct option in the Options collection |
-
-### Assignment
-
-This entity represents an assignment associated with a course. 
-It has the following attributes:
-
-| Name | Description |
-| -- | -- |
-| Id | A unique identifier for the assignment |
-| Name | The name of the assignment |
-| Course | A reference to the Course entity the assignment is associated with |
-| Description | A description of the assignment |
-| Deadline | The deadline for submitting the assignment in days |
 
 ### Enrolment
 This entity represents a student's enrollment in a course, including their progress in completing the course.
@@ -102,20 +62,8 @@ It has the following attributes:
 | Id | A unique identifier for the enrolment |
 | Course | A reference to the Course entity representing the course the student is enrolled in |
 | Student | A reference to the Student entity representing the student enrolled in the course |
-| CourseProgress | A reference to the collection of CourseProgress value objects to track the progress of the student in the course | 
+| CourseProgress | A reference to the collection of CourseProgress entity to track the progress of the student in the course | 
 | Completed | A flag indicating whether the student has completed the course |
-
-### Comment
-
-This entity represents a comment posted by a user on a piece of content in a course. 
-It has the following attributes:
-
-| Name | Description |
-| -- | -- |
-| Id | A unique identifier for the comment |
-| Content | The content of the comment |
-| User | A reference to the User entity representing the user who posted the comment |
-| CourseLevel | A reference to the CourseLevel value object representing the course level the comment is associated with |
 
 ### InstructorChat
 
@@ -129,36 +77,83 @@ It has the following attributes:
 | Student | A reference to the Student entity who participated in the chat |
 | LastMessage | The reference to the last InstructorMessage value object send in the chat |
 
+### CourseProgress
+
+This value object representing progress for a student in a course. 
+It has the following attributes:
+
+| Name | Description |
+| -- | -- |
+| Id | A unique identifier for the course progress |
+| CourseLevel | A reference to the CourseLevel value object representing the progress of the student in the course |
+| QuizScore | A number representing the score a student has got for a course level quiz |
+| AssignmentUploadPath | A url representing the path where the assignment has been uploaded by the student |
+| AssignmentScore | A number representing the score a student has got for a course level assignment |
+| Cleared | A boolean flag to mark if a student has cleared the course level | 
+
 ## Value Objects
+
+### Comment
+
+This entity represents a comment posted by a user on a piece of content in a course. 
+It has the following attributes:
+
+| Name | Description |
+| -- | -- |
+| Id | A unique identifier for the comment |
+| Content | The content of the comment |
+| User | A reference to the User entity representing the user who posted the comment |
+| CourseLevel | A reference to the CourseLevel value object representing the course level the comment is associated with |
+
+### LearningResource
+
+This value object represents a learning resource such as a video, document, or image. 
+It has the following attributes:
+
+| Name | Description |
+| -- | -- |
+| Id | A unique identifier for the learning resource |
+| Name | The name of the learning resource |
+| Type | The type of the learning resource (video, document, image) |
+| UploadPath | A url representing the path where the learning resource has been uploaded by the instructor |
+| Visibility | The visibility of the learning resource, which can be either Public or Private |
+
+### Quiz
+
+This value object represents a quiz associated with a course. 
+It has the following attributes:
+
+| Name | Description |
+| -- | -- |
+| Id | A unique identifier for the quiz |
+| Name | The name of the quiz |
+| Question | The text of the question |
+| Options | A collection of strings representing the possible options for the question |
+| CorrectOption | The index of the correct option in the Options collection |
+
+### Assignment
+
+This value object represents an assignment associated with a course. 
+It has the following attributes:
+
+| Name | Description |
+| -- | -- |
+| Id | A unique identifier for the assignment |
+| Name | The name of the assignment |
+| Description | A description of the assignment |
+| Deadline | The deadline for submitting the assignment in days |
 
 ### CourseLevel
 
-This value object represents a level in a course o]. 
+This value object represents a level in a course. 
 It has the following attributes:
 
 | Name | Description |
 | -- | -- |
 | Id | A unique identifier for the course level | 
 | Name | The name of the course level |
-| Course | A reference to the Course entity representing the course the comment is associated with |
-| LearningResources | A collection of LearningResources entities representing the Learning Resources of the course level | 
-| Quiz | A reference to the Quiz entity the grade is associated with |
-
-### CourseProgress
-
-This value object representing progress for a student in a course o]. 
-It has the following attributes:
-
-| Name | Description |
-| -- | -- |
-| Id | A unique identifier for the course progress | 
-| Course | A reference to the Course entity representing the course the comment is associated with |
-| CourseLevel | A reference to the CourseLevel value object representing the progress of the student in the course |
-| QuizScore | A number representing the score a student has got for a course level quiz |
-| AssignmentUploadPath | A url representing the path where the assignment has been uploaded by the student |
-| AssignmentScore | A number representing the score a student has got for a course level assignment |
-| Cleared | A boolean flag to mark if a student has cleared the course level | 
-| Student | A reference to the Student entity representing the student who is being graded |
+| LearningResources | A collection of LearningResources value objects representing the Learning Resources of the course level | 
+| Quiz | A reference to the Quiz value object which the course level is associated with |
 
 ### InstructorMessage
 
@@ -168,121 +163,47 @@ It has the following attributes:
 | Name | Description |
 | -- | -- |
 | Id | A unique identifier for the message |
-| InstructorChat | A reference to the InstructorChat where is message has been shared |
 | Content | The content of the message |
 | SendBy | The message is send by either Student or the Instructor | 
 | Timestamp | time when the message was sent |
 
 ## Aggregates
 
-* **UserAggregate**
-Manages the creation, updating, and deletion of users
+### StudentAggregate
+- User
+- Student
 
-```
-UserAggregate
-├─ User
-│  ├─ id: UserId
-│  ├─ email: string
-│  ├─ password: string
-│  └─ roles: List[Role]
-├─ Student
-│  ├─ id: StudentId
-│  └─ user_id: UserId
-└─ Teacher
-   ├─ id: TeacherId
-   └─ user_id: UserId
-```
+### InstructorAggregate
+- User
+- Instructor
 
-* **CourseAggregate**
-Manages the creation, updating, and deletion of courses
+### CourseAggregate
+- Course
+- LearningResource
+- Quiz
+- Assignment
+- CourseLevel
 
-```
-CourseAggregate
-├─ Course
-│  ├─ id: CourseId
-│  ├─ name: string
-│  ├─ description: string
-│  ├─ status: CourseStatus
-│  └─ teacher: Teacher
-├─ LearningResource
-│  ├─ id: LearningResourceId
-│  ├─ name: string
-│  ├─ type: ResourceType
-│  ├─ visibility: ContentVisibility
-│  ├─ content: string
-│  └─ course_id: CourseId
-├─ Quiz
-│  ├─ id: QuizId
-│  ├─ name: string
-│  ├─ description: string
-│  ├─ questions: List[Question]
-│  ├─ visibility: ContentVisibility
-│  └─ course_id: CourseId
-├─ Assignment
-│  ├─ id: AssignmentId
-│  ├─ name: string
-│  ├─ description: string
-│  ├─ file: File
-│  ├─ visibility: ContentVisibility
-│  └─ course_id: CourseId
-├─ Comment
-│  ├─ id: CommentId
-│  ├─ content: string
-│  ├─ user_id: UserId
-│  ├─ course_id: CourseId
-│  └─ timestamp: datetime
-└─ Grade
-   ├─ id: GradeId
-   ├─ score: int
-   ├─ user_id: UserId
-   ├─ course_id: CourseId
-   └─ timestamp: datetime
+### EnrolmentAggregate
+- Enrolment
+- CourseProgress
 
-```
-* **NotificationAggregate**
-Manages the creation and delivery of notifications
+### LearningAggregate
+- Enrolment
+- CourseProgress
+- Comment
 
-```
-NotificationAggregate
-├─ NotificationType
-│  ├─ id: NotificationTypeId
-│  └─ name: string
-└─ Notification
-   ├─ id: NotificationId
-   ├─ type_id: NotificationTypeId
-   ├─ sender_id: UserId
-   ├─ recipient_id: UserId
-   ├─ content: string
-   └─ timestamp: datetime
-
-```
+### InstructorChatAggregate
+- InstructorMessage
+- InstructorChat
 
 ## Repositories
 
-### UserRepository
-- The UserRepository is responsible for managing the persistence of User entities.
-- It provides the necessary methods for querying and storing User entities, such as:
-
-
-| Name | Description |
-| -- | -- |
-| findById(userId: string): Promise<User \| null> | find a User entity by its ID |
-| findByEmail(email: string): Promise<User \| null> | find a User entity by its email address |
-| save(user: User): Promise<void> | save a User entity to the database |
-| delete(user: User): Promise<void> | delete a User entity from the database |
-
+### StudentRepository
+### InstructorRepository
 ### CourseRepository
-- The CourseRepository is responsible for managing the persistence of Course entities.
-- It provides the necessary methods for querying and storing Course entities, such as
-
-| Name | Description |
-| -- | -- |
-|findById(courseId: string): Promise<Course \| null> | find a Course entity by its ID|
-|findAll(): Promise<Course[]> | retrieve all Course entities|
-|findByTeacherId(teacherId: string): Promise<Course[]> | find all Course entities taught by a specific Teacher|
-|findByStudentId(studentId: string): Promise<Course[]> | find all Course entities subscribed to by a specific Student|
-|save(course: Course): Promise<void> | save a Course entity to the database|
-|delete(course: Course): Promise<void> | delete a Course entity from the database|
+### EnrolmentRepository
+### InstructorChatRepository
 
 ## Services
 
